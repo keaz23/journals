@@ -2,11 +2,20 @@
 import Aura from '@primeuix/themes/aura';
 
 export default defineNuxtConfig({
+  nitro: {
+    storage: {
+      'uploads': {
+        driver: 'fs',
+        base: './public/uploads'
+      }
+    }
+  },
   modules: [
     '@nuxt/eslint',
     '@nuxtjs/tailwindcss',
     '@nuxtjs/color-mode',
-    '@primevue/nuxt-module'
+    '@primevue/nuxt-module',
+    '@nuxthub/core'
   ],
   primevue: {
       options: {
@@ -15,12 +24,15 @@ export default defineNuxtConfig({
                 preset: Aura,
                 options: {
                     prefix: 'p',
-                    darkModeSelector: 'system',
                     cssLayer: false
                 }
             }
       }
   },
+  hub: {
+    db: 'postgresql'
+  },
+  css: ['~/assets/scss/main.scss'],
   compatibilityDate: '2025-07-15',
   devtools: { enabled: true }
 })

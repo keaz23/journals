@@ -1,0 +1,14 @@
+@use 'sass:meta';
+@use 'variables.scss';
+@use 'carousel.scss';
+@use 'typography.scss' as typography;
+
+@include meta.load-css("tailwindcss/base");
+@include meta.load-css("tailwindcss/components");
+@include typography.register-typography();
+@include meta.load-css("tailwindcss/utilities");
+@include meta.load-css("tailwindcss-primeui");
+
+.page-wrapper {
+    padding: 1rem;
+}
